@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokedex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/3.0.0/uicons-bold-rounded/css/uicons-bold-rounded.css"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body id="color">
+    <header>
+      <div class="contenedor">
+        <nav class="navegacion">
+          <div class="buscador">
+            <input
+              id="nombre-pokemon"
+              class="buscador__pokemon"
+              type="text"
+              placeholder="Escribe el nombre o número de tu pokemon"
+            />
+            <button id="buscar-pokemon" class="boton__pokemon">
+              <i class="fi fi-br-search"></i>
+            </button>
+          </div>
+          <div class="navegacion__menu">
+            <div class="menu-hamburguesa menu-hamburguesa--abrir"></div>
+            <div class="contenido__menu">
+              <ul class="navegacion__lista">
+                <li>
+                  <button class="boton-menu">Pokemón al azar</button>
+                </li>
+                <li>
+                  <button class="boton-menu">Acerca del proyecto</button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="caja" class="contenedor">
+      <div class="acciones">
+        <button class="boton boton--primario" id="anterior" data-anterior="">
+          <i class="fi fi-sr-angle-small-left"></i> Anterior
+        </button>
+        <button class="boton boton--primario" id="azar">
+          <i class="fi fi-sr-rotate-right"></i> Al azar
+        </button>
+        <button class="boton boton--primario" id="siguiente" data-siguiente="">
+          Siguiente <i class="fi fi-sr-angle-small-right"></i>
+        </button>
+      </div>
+      <div class="caja">
+        <div class="informacion">
+          <div id="cargar-imagen" class="informacion__imagen cargando-imagen">
+            <img
+              class="informacion__imagen"
+              id="sprites"
+              src=""
+              alt=""
+            />
+          </div>
+          <div class="informacion__texto">
+            <h2 class="informacion__nombre" id="name"></h2>
+            <div class="lista">
+              <p>Tipo:</p>
+              <ul data-cargar class="lista cargando " id="tipo"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="caracteristicas">
+          <span>Peso: <strong data-cargar id="weight" class="cargando"></strong></span>
+          <span>Altura: <strong data-cargar id="height" class="cargando"></strong></span>
+          <span class="caracteristicas__habilidades">Habilidades:
+            <ul data-cargar class="lista cargando" id="abilities"></ul>
+          </span>
+        </div>
+        <div class="descripcion">
+          <h3 class="descripcion__titulo">Descripción</h3>
+          <p data-cargar class="descripcion__pokemon cargando" id="descripcion-pokemon">
+          </p>
+        </div>
+        <div class="tabla-stats">
+          <div class="dise-tabla">
+            <div class="divisor">
+              <span>300</span>
+              <div class="barra-grafica"></div>
+            </div>
+            <div class="divisor">
+              <span>200</span>
+              <div class="barra-grafica"></div>
+            </div>
+            <div class="divisor">
+              <span>100</span>
+              <div class="barra-grafica"></div>
+            </div>
+          </div>
+          <div class="stats--movil">
+            <div>
+              <span>Hp: <span id="hp"></span></span>
+              <div class="barra barra__hp" id="barra-hp"></div>
+            </div>
+            <div>
+              <span>Attack: <span id="attack"></span></span>
+              <div class="barra barra__att" id="barra-att"></div>
+            </div>
+            <div>
+              <span>Defense: <span id="defense"></span></span>
+              <div class="barra barra__def" id="barra-def"></div>
+            </div>
+            <div>
+              <span>Special Attack: <span id="special-attack"></span></span>
+              <div class="barra barra__spe-att" id="barra-spe-att"></div>
+            </div>
+            <div>
+              <span
+                >Special Defense: <span id="special-defense"></span></span
+              >
+              <div class="barra barra__spe-def" id="barra-spe-def"></div>
+            </div>
+            <div>
+              <span>Speed: <span id="speed"></span></span>
+              <div class="barra barra__sp" id="barra-sp"></div>
+            </div>
+          </div>
+        </div>
+        <span class="informacion__numero" id="numero-pokemon"> #0025 </span>
+      </div>
+    </main>
+
+    <div class="caja" id="caja-error" style="display: none">
+      <h1>No encontramos Pokémon, vuelva a intentarlo</h1>
+    </div>
+
+    <script type="module" src="/js/controller.js"></script>
+  </body>
+</html>
